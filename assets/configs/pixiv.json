@@ -1,0 +1,93 @@
+{
+  "id": "pixiv",
+  "name": "Pixiv",
+  "version": 15,
+  "baseUrl": "https://www.pixiv.net",
+  "homepage": "https://www.pixiv.net",
+  "description": "Illustration and manga source backed by Pixiv Ajax endpoints.",
+  "mediaTypes": ["image", "manga"],
+  "auth": {
+    "mode": "oauth",
+    "required": true,
+    "cookieFields": ["PHPSESSID"],
+    "oauth": {
+      "enabled": true,
+      "authorizationUrl": "https://oauth.secure.pixiv.net/login?prompt=select_account&source=pixiv-android&ref=&client=pixiv-android",
+      "tokenUrl": "https://oauth.secure.pixiv.net/auth/token",
+      "clientId": "MOBrBDS8blbauoSck0ZfDbtuzpyT",
+      "clientSecret": "lsACyCD94FhDUtGTXi3QzcFE2uU1hqtDaKeqrdwj",
+      "redirectUri": "https://app-api.pixiv.net/web/v1/users/auth/pixiv/callback",
+      "scopes": ["read"],
+      "tokenPathInCallback": "code"
+    }
+  },
+  "headers": {
+    "Referer": "https://www.pixiv.net/",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "downloadEnabled": true,
+  "longPressSaveImageEnabled": true,
+  "notes": "Pixiv Ajax API requires login cookies.",
+  "search": {
+    "responseType": "json",
+    "pathTemplate": "/ajax/search/artworks/{{keyword}}?order={{sort}}&mode=all&p={{page}}&s_mode=s_tag&type=all",
+    "itemSelectorOrPath": "body.illustManga.data",
+    "nextPageSelectorOrPath": "body.searchOutData.nextPage",
+    "idSelectorOrPath": "id",
+    "titleSelectorOrPath": "title",
+    "subtitleSelectorOrPath": "userName",
+    "coverSelectorOrPath": "url",
+    "tagsSelectorOrPath": "tags",
+    "detailPathTemplate": "/ajax/illust/{{id}}",
+    "sections": [
+      {
+        "id": "recommended",
+        "label": "推荐",
+        "defaultKeyword": "illustration",
+        "sortOptions": [
+          { "id": "recommended", "label": "推荐", "pathTemplate": "/ajax/search/artworks/{{keyword}}?order=popular_d&mode=all&p={{page}}&s_mode=s_tag&type=all" }
+        ]
+      },
+      {
+        "id": "all",
+        "label": "全部",
+        "defaultKeyword": "illustration",
+        "sortOptions": [
+          { "id": "date_d", "label": "最新", "pathTemplate": "/ajax/search/artworks/{{keyword}}?order=date_d&mode=all&p={{page}}&s_mode=s_tag&type=all" },
+          { "id": "date", "label": "最旧", "pathTemplate": "/ajax/search/artworks/{{keyword}}?order=date&mode=all&p={{page}}&s_mode=s_tag&type=all" },
+          { "id": "popular_d", "label": "热门", "pathTemplate": "/ajax/search/artworks/{{keyword}}?order=popular_d&mode=all&p={{page}}&s_mode=s_tag&type=all" }
+        ]
+      }
+    ],
+    "defaultSectionId": "recommended"
+  },
+  "resolve": {
+    "responseType": "json",
+    "pathTemplate": "/ajax/illust/{{id}}/pages",
+    "titleSelectorOrPath": "body.0.userId",
+    "descriptionSelectorOrPath": "body",
+    "coverSelectorOrPath": "body.0.urls.original",
+    "galleryItemsSelectorOrPath": "body",
+    "galleryUrlSelectorOrPath": "urls.original",
+    "downloadItemsSelectorOrPath": "body",
+    "downloadUrlSelectorOrPath": "urls.original",
+    "downloadLabelSelectorOrPath": "width"
+  },
+  "favorites": {
+    "responseType": "json",
+    "pathTemplate": "/ajax/user/{{userId}}/illusts/bookmarks?offset={{page}}&limit=48&tag=&rest={{category}}",
+    "itemSelectorOrPath": "body.works",
+    "idSelectorOrPath": "id",
+    "titleSelectorOrPath": "title",
+    "subtitleSelectorOrPath": "userName",
+    "coverSelectorOrPath": "url",
+    "tagsSelectorOrPath": "tags",
+    "detailPathTemplate": "/ajax/illust/{{id}}",
+    "categories": [
+      { "id": "show", "label": "公开收藏" },
+      { "id": "hide", "label": "隐藏收藏" }
+    ],
+    "categoryParamKey": "rest",
+    "defaultCategoryId": "show"
+  }
+}
