@@ -1,0 +1,125 @@
+{
+  "id": "asmr_one",
+  "name": "ASMR.one",
+  "version": 6,
+  "baseUrl": "https://api.asmr-200.com",
+  "websiteUrl": "https://asmr.one",
+  "homepage": "https://asmr.one",
+  "description": "ASMR source using public api.asmr-200.com endpoints.",
+  "mediaTypes": ["audio"],
+  "auth": {
+    "mode": "jwt",
+    "required": true,
+    "cookieFields": [],
+    "jwtToken": "在设置中填入你的 jwt-token"
+  },
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "downloadEnabled": true,
+  "longPressSaveImageEnabled": false,
+  "notes": "Tags use i18n structure. Use tags[].i18n.en-us.name for English tag names. Tracks has tree structure with type=folder/file. Favorites require login to access.",
+  "search": {
+    "responseType": "json",
+    "pathTemplate": "/api/search/{{keyword}}?order=create_date&sort=desc&page={{page}}&subtitle=0&includeTranslationWorks=true",
+    "itemSelectorOrPath": "works",
+    "idSelectorOrPath": "id",
+    "titleSelectorOrPath": "title",
+    "subtitleSelectorOrPath": "name",
+    "coverSelectorOrPath": "mainCoverUrl",
+    "tagsSelectorOrPath": "tags.i18n.en\\-us.name",
+    "detailPathTemplate": "/api/work/{{id}}",
+    "tagCategories": [
+      { "id": "tag", "label": "标签", "prefix": "$tag:" },
+      { "id": "circle", "label": "社团", "prefix": "$circle:" },
+      { "id": "series", "label": "系列", "prefix": "$series:" },
+      { "id": "artist", "label": "声优", "prefix": "$artist:" },
+      { "id": "genre", "label": " genre", "prefix": "$genre:" },
+      { "id": "character", "label": "角色", "prefix": "$character:" },
+      { "id": "sys", "label": "系统", "prefix": "$sys:" }
+    ],
+    "sections": [
+      {
+        "id": "popular",
+        "label": "热门",
+        "defaultKeyword": "",
+        "sortOptions": [
+          { "id": "popular", "label": "热门推荐", "method": "POST", "pathTemplate": "/api/recommender/popular", "bodyTemplate": "{\"keyword\":\" \",\"page\":{{page}},\"pageSize\":20,\"subtitle\":0,\"localSubtitledWorks\":[],\"withPlaylistStatus\":[\"00000000-0000-0000-0000-000000000000\"]}" }
+        ]
+      },
+      {
+        "id": "recommend",
+        "label": "为你推荐",
+        "defaultKeyword": "",
+        "sortOptions": [
+          { "id": "recommend", "label": "为你推荐", "method": "POST", "pathTemplate": "/api/recommender/recommend-for-user", "bodyTemplate": "{\"keyword\":\" \",\"page\":{{page}},\"pageSize\":20,\"subtitle\":0,\"localSubtitledWorks\":[],\"withPlaylistStatus\":[\"00000000-0000-0000-0000-000000000000\"]}" }
+        ]
+      },
+      {
+        "id": "newest",
+        "label": "最新",
+        "defaultKeyword": "",
+        "sortOptions": [
+          { "id": "create_date_desc", "label": "最新发布", "pathTemplate": "/api/works?order=create_date&sort=desc&page={{page}}&pageSize=20&subtitle=0" }
+        ]
+      },
+      {
+        "id": "rj",
+        "label": "RJ编号",
+        "defaultKeyword": "RJ",
+        "sortOptions": [
+          { "id": "rj_newest", "label": "最新", "pathTemplate": "/api/search/RJ?page={{page}}&order=create_date&sort=desc&subtitle=0&includeTranslationWorks=true" },
+          { "id": "rj_popular", "label": "热门", "pathTemplate": "/api/search/RJ?page={{page}}&order=dl_count&sort=desc&subtitle=0&includeTranslationWorks=true" }
+        ]
+      },
+      {
+        "id": "va",
+        "label": "音声",
+        "defaultKeyword": "VA",
+        "sortOptions": [
+          { "id": "va_newest", "label": "最新", "pathTemplate": "/api/search/VA?page={{page}}&order=create_date&sort=desc&subtitle=0&includeTranslationWorks=true" },
+          { "id": "va_popular", "label": "热门", "pathTemplate": "/api/search/VA?page={{page}}&order=dl_count&sort=desc&subtitle=0&includeTranslationWorks=true" }
+        ]
+      }
+    ],
+    "defaultSectionId": "popular"
+  },
+  "resolve": {
+    "responseType": "json",
+    "method": "GET",
+    "pathTemplate": "/api/work/{{id}}",
+    "titleSelectorOrPath": "title",
+    "descriptionSelectorOrPath": "description",
+    "coverSelectorOrPath": "mainCoverUrl",
+    "galleryItemsSelectorOrPath": "images",
+    "galleryUrlSelectorOrPath": "url",
+    "tracksPathTemplate": "/api/tracks/{{id}}",
+    "streamItemsSelectorOrPath": "tracks",
+    "streamUrlSelectorOrPath": "mediaStreamUrl",
+    "streamLabelSelectorOrPath": "title",
+    "streamTypeSelectorOrPath": "type",
+    "downloadItemsSelectorOrPath": "tracks",
+    "downloadUrlSelectorOrPath": "mediaDownloadUrl",
+    "downloadLabelSelectorOrPath": "title",
+    "downloadTypeSelectorOrPath": "type",
+    "folderChildrenSelectorOrPath": "children",
+    "folderIdSelectorOrPath": "id"
+  },
+  "favorites": {
+    "responseType": "json",
+    "pathTemplate": "/api/review?order=updated_at&sort=desc&page={{page}}&filter={{category}}",
+    "itemSelectorOrPath": "data",
+    "idSelectorOrPath": "work_id",
+    "titleSelectorOrPath": "work.title",
+    "subtitleSelectorOrPath": "work.name",
+    "coverSelectorOrPath": "work.mainCoverUrl",
+    "categories": [
+      { "id": "marked", "label": "全部收藏" },
+      { "id": "listening", "label": "收听中" },
+      { "id": "listened", "label": "已听完" },
+      { "id": "replay", "label": "待重听" },
+      { "id": "postponed", "label": "已延期" }
+    ],
+    "defaultCategoryId": "marked"
+  }
+}

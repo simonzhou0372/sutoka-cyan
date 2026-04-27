@@ -1,0 +1,110 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+Thumbs.db
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code related
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.flutter-plugins
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# iOS build
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/Flutter.framework
+/ios/Flutter/Flutter.podspec
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/app.flx
+/ios/Flutter/app.zip
+/ios/Flutter/flutter_assets/
+
+# Windows build
+/build/windows/
+*.exe
+*.dll
+*.pdb
+
+# macOS
+*.dSYM/
+*.hmap
+
+# Local configuration (keep sample files)
+*.local
+*.env
+.env.local
+.env.*.local
+pubspec.lock
+
+# Crash logs
+*.crash
+
+# Logs
+*.log
+
+# User-specific files (Windows)
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Flutter specific
+.gclient
+.gclient_entries
+
+# Package Files
+*.jar
+*.war
+*.ear
+
+# Gradle
+.gradle/
+gradle/
+
+# Native crash reports
+native_crash_reports/
+
+# Symbol files
+*.so
+*.dylib
+*.dll
+*.aab
+
+reference
+.claude

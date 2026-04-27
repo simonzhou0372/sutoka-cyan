@@ -1,0 +1,102 @@
+{
+  "id": "ehentai",
+  "name": "E-Hentai",
+  "version": 23,
+  "baseUrl": "https://e-hentai.org",
+  "homepage": "https://e-hentai.org",
+  "description": "E-Hentai gallery.",
+  "mediaTypes": ["image", "manga"],
+  "auth": {
+    "mode": "cookie",
+    "required": false,
+    "cookieFields": ["ipb_member_id", "ipb_pass_hash"]
+  },
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "downloadEnabled": true,
+  "longPressSaveImageEnabled": true,
+  "notes": "Forces Extended mode (e) via sl cookie. Covers and tags come from list page directly.",
+  "jsRender": {"enabled": false},
+  "homepageKeyword": "english",
+  "search": {
+    "responseType": "html",
+    "pathTemplate": "/?f_search={{keyword}}&page={{page}}{{#if advsearch}}&advsearch=1{{/if}}",
+    "itemSelectorOrPath": "table.itg.glte > tbody > tr",
+    "nextPageSelectorOrPath": "a[title=\"Next\"]",
+    "idSelectorOrPath": "td.gl2e > div > a",
+    "titleSelectorOrPath": "td.gl2e > div > a > div.gl4e > div.glink",
+    "subtitleSelectorOrPath": "td.gl2e > div > div.gl3e",
+    "coverSelectorOrPath": "td.gl1e img",
+    "coverAttribute": "src",
+    "tagsSelectorOrPath": "td.gl2e > div > a > div.gl4e .gt, td.gl2e > div > a > div.gl4e .gtl",
+    "linkSelector": "a",
+    "linkAttribute": "href",
+    "tagAttribute": "title",
+    "forceDisplayMode": "e",
+    "displayModeCookiePrefix": "sl=dm_",
+    "tagCategories": [
+      { "id": "tag", "label": "标签", "prefix": "" },
+      { "id": "language", "label": "语言", "prefix": "language:" },
+      { "id": "group", "label": "社团", "prefix": "group:" },
+      { "id": "artist", "label": "作者", "prefix": "artist:" },
+      { "id": "female", "label": "女性", "prefix": "female:" },
+      { "id": "male", "label": "男性", "prefix": "male:" },
+      { "id": "other", "label": "其他", "prefix": "other:" }
+    ],
+    "advsearch": true,
+    "sections": [
+      {"id": "popular", "label": "热门", "defaultKeyword": "", "sortOptions": [{"id": "popular", "label": "排行榜", "pathTemplate": "/popular?page={{page}}"}]},
+      {"id": "all", "label": "最新", "defaultKeyword": "", "sortOptions": [{"id": "newest", "label": "最新", "pathTemplate": "/?f_search={{keyword}}&page={{page}}&f_sr=1&f_sdatev=1"}]},
+      {"id": "uw", "label": "中文", "defaultKeyword": "language:chinese", "sortOptions": [{"id": "newest", "label": "最新", "pathTemplate": "/?f_search={{keyword}}&page={{page}}&f_sr=1&f_sdatev=1"}, {"id": "popular", "label": "排行榜", "pathTemplate": "/?f_search={{keyword}}&page={{page}}&f_sr=1&f_snamev=1"}]},
+      {"id": "ja", "label": "日语", "defaultKeyword": "language:japanese", "sortOptions": [{"id": "newest", "label": "最新", "pathTemplate": "/?f_search={{keyword}}&page={{page}}&f_sr=1&f_sdatev=1"}, {"id": "popular", "label": "排行榜", "pathTemplate": "/?f_search={{keyword}}&page={{page}}&f_sr=1&f_snamev=1"}]}
+    ],
+    "defaultSectionId": "popular"
+  },
+  "resolve": {
+    "responseType": "html",
+    "pathTemplate": "{{id}}",
+    "titleSelectorOrPath": "#gn",
+    "descriptionSelectorOrPath": "#gdd",
+    "coverSelectorOrPath": "#gd1 div",
+    "coverAttribute": "style",
+    "coverExtractionRegex": "url\\(([^)]+)\\)",
+    "tagsSelectorOrPath": "#taglist .gt, #taglist .gtl",
+    "linkSelector": "a",
+    "linkAttribute": "href",
+    "tagAttribute": "title",
+    "galleryItemsSelectorOrPath": "#gdt a",
+    "galleryUrlSelectorOrPath": "div",
+    "galleryUrlAttribute": "style",
+    "galleryUrlExtractionRegex": "url\\(([^)]+)\\)",
+    "downloadItemsSelectorOrPath": "#gd5 a",
+    "downloadUrlAttribute": "href",
+    "galleryJumpPageSelectorOrPath": "#gdt a",
+    "galleryJumpPageUrlAttribute": "href",
+    "galleryJumpPageImageSelectorOrPath": "#img",
+    "galleryJumpPageImageAttribute": "src"
+  },
+  "favorites": {
+    "responseType": "html",
+    "pathTemplate": "/favorites.php?favcat={{category}}&page={{page}}",
+    "itemSelectorOrPath": "table.itg.glte > tbody > tr",
+    "idSelectorOrPath": "td.gl2e > div > a",
+    "titleSelectorOrPath": "td.gl2e > div > a > div.gl4e > div.glink",
+    "subtitleSelectorOrPath": "td.gl2e > div > div.gl3e",
+    "coverSelectorOrPath": "td.gl1e img",
+    "coverAttribute": "src",
+    "tagsSelectorOrPath": "td.gl2e > div > a > div.gl4e .gt, td.gl2e > div > a > div.gl4e .gtl",
+    "linkSelector": "a",
+    "linkAttribute": "href",
+    "tagAttribute": "title",
+    "forceDisplayMode": "e",
+    "displayModeCookiePrefix": "sl=dm_",
+    "categories": [
+      {"id": "0", "label": "所有收藏"}, {"id": "1", "label": "收藏 1"}, {"id": "2", "label": "收藏 2"},
+      {"id": "3", "label": "收藏 3"}, {"id": "4", "label": "收藏 4"}, {"id": "5", "label": "收藏 5"},
+      {"id": "6", "label": "收藏 6"}, {"id": "7", "label": "收藏 7"}, {"id": "8", "label": "收藏 8"}, {"id": "9", "label": "收藏 9"}
+    ],
+    "categoryParamKey": "favcat",
+    "defaultCategoryId": "0"
+  }
+}
